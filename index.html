@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRAVO! en français</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff9100;
+            --secondary: #1a73e8;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #2d3436;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+            color: var(--text);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #fb8c00);
+            color: white;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            margin-top: 10px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .category-section {
+            margin-bottom: 40px;
+        }
+
+        .category-title {
+            background-color: var(--primary);
+            color: white;
+            display: inline-block;
+            padding: 8px 25px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            box-shadow: 0 2px 8px rgba(255,145,0,0.3);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 100px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .card:active {
+            transform: scale(0.95);
+        }
+
+        .fr {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            direction: ltr;
+        }
+
+        .ar {
+            font-size: 0.95rem;
+            color: #636e72;
+        }
+
+        .voice-btn {
+            margin-top: 10px;
+            color: #ccc;
+            font-size: 0.8rem;
+        }
+
+        .card:hover .voice-btn {
+            color: var(--primary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* تحسينات الموبايل */
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.6rem; }
+            .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .card { padding: 15px; min-height: 80px; }
+            .fr { font-size: 0.95rem; }
+            .ar { font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>BRAVO! en français</h1>
+        <p>2e année - Module 4 - Ma journée</p>
+    </header>
+
+    <div class="container" id="main-content">
+        </div>
+
+    <footer>
+        &copy; 2026 جميع الحقوق محفوظة - BRAVO! en français
+    </footer>
+
+    <script>
+        // البيانات المستخرجة من الصور المرفقة
+        const data = [
+            {
+                title: "Noms masculins (أسماء مذكرة)",
+                words: [
+                    ["l'arbre généalogique", "شجرة العائلة"], ["un membre", "عضو / فرد"], ["un homme", "رجل"],
+                    ["un étudiant", "طالب جامعي"], ["un travail", "عمل"], ["un ordinateur portable", "لاب توب"],
+                    ["le visage", "الوجه"], ["les yeux", "العينين"], ["les cheveux", "الشعر"],
+                    ["le lieu de naissance", "مكان الميلاد"], ["un mari", "زوج"], ["le contraire", "العكس"]
+                ]
+            },
+            {
+                title: "Noms féminins (أسماء مؤنثة)",
+                words: [
+                    ["une famille", "عائلة / أسرة"], ["une profession", "مهنة"], ["une femme", "امرأة / زوجة"],
+                    ["une personne", "شخص"], ["une photo", "صورة"], ["une taille", "طول القامة"],
+                    ["une cheffe", "رئيسة طباخين"], ["une description physique", "وصف جسماني"], ["la nationalité", "الجنسية"],
+                    ["la couleur des yeux", "لون العينين"], ["des lunettes", "نظارة"]
+                ]
+            },
+            {
+                title: "L'arbre généalogique (شجرة العائلة)",
+                words: [
+                    ["les grands-parents", "الأجداد"], ["le grand-père", "الجد"], ["la grand-mère", "الجدة"],
+                    ["les parents", "الآباء"], ["le père", "الأب"], ["la mère", "الأم"],
+                    ["l'oncle", "العم / الخال"], ["la tante", "العمة / الخالة"], ["le frère", "الأخ"],
+                    ["la sœur", "الأخت"], ["le cousin", "ابن العم / الخال"], ["la cousine", "ابنة العم / الخالة"],
+                    ["un fils", "ابن"], ["une fille", "ابنة (بنت)"]
+                ]
+            },
+            {
+                title: "Les professions (المهن)",
+                words: [
+                    ["un docteur", "دكتور"], ["un médecin", "طبيب"], ["un pharmacien", "صيدلي"], ["un directeur", "مدير"],
+                    ["un professeur", "مدرس"], ["un joueur", "لاعب"], ["un footballeur", "لاعب كرة قدم"], ["un chanteur", "مطرب"],
+                    ["un ingénieur", "مهندس"], ["un acteur", "ممثل"], ["un coiffeur", "مصفف شعر"], ["un pilote", "طيار"],
+                    ["un avocat", "محامي"], ["un chef", "رئيس طباخين"], ["un mécanicien", "ميكانيكي"], ["un journaliste", "صحفي"],
+                    ["un photographe", "مصور"], ["un secrétaire", "سكرتير"]
+                ]
+            },
+            {
+                title: "Les sports (الألعاب الرياضية)",
+                words: [
+                    ["le football", "كرة القدم"], ["le basket", "كرة السلة"], ["le tennis", "التنس"], ["le judo", "الجودو"],
+                    ["le handball", "كرة اليد"], ["le volley-ball", "الكرة الطائرة"], ["le cyclisme", "ركوب الدراجات"],
+                    ["la natation", "السباحة"], ["la gymnastique", "التربية البدنية"], ["la boxe", "الملاكمة"], ["la danse", "الرقص"]
+                ]
+            },
+            {
+                title: "Verbes (أفعال)",
+                words: [
+                    ["regarder", "يشاهد"], ["faire", "يعمل / يمارس"], ["aller", "يذهب"], ["montrer", "يظهر / يبين"],
+                    ["travailler", "يعمل"], ["envoyer", "يرسل"], ["porter", "يرتدي"], ["donner", "يعطي"],
+                    ["se composer de", "يتكون من"], ["se passer", "يحدث"]
+                ]
+            }
+        ];
+
+        const mainContent = document.getElementById('main-content');
+
+        // وظيفة النطق الصوتي
+        function speak(text) {
+            // إلغاء أي نطق سابق لتجنب التداخل
+            window.speechSynthesis.cancel();
+            
+            const msg = new SpeechSynthesisUtterance();
+            msg.text = text;
+            msg.lang = 'fr-FR'; // تعيين اللغة للفرنسية
+            msg.rate = 0.9;      // سرعة النطق
+            window.speechSynthesis.speak(msg);
+        }
+
+        // بناء الموقع برمجياً
+        data.forEach(section => {
+            const sectionDiv = document.createElement('div');
+            sectionDiv.className = 'category-section';
+
+            const title = document.createElement('div');
+            title.className = 'category-title';
+            title.innerText = section.title;
+            sectionDiv.appendChild(title);
+
+            const grid = document.createElement('div');
+            grid.className = 'grid';
+
+            section.words.forEach(pair => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.onclick = () => speak(pair[0]);
+
+                card.innerHTML = `
+                    <span class="fr">${pair[0]}</span>
+                    <span class="ar">${pair[1]}</span>
+                    <div class="voice-btn">🔊 استماع</div>
+                `;
+                grid.appendChild(card);
+            });
+
+            sectionDiv.appendChild(grid);
+            mainContent.appendChild(sectionDiv);
+        });
+    </script>
+</body>
+</html>
